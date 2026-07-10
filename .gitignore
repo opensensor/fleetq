@@ -1,0 +1,20 @@
+# Third-party clones — kept locally for reference, NOT part of this repo
+/firmware/
+/Prusa-Link/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Runtime data (SQLite DB + uploaded g-code)
+data/
+
+# Node
+node_modules/

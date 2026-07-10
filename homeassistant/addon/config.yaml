@@ -1,0 +1,50 @@
+# Home Assistant add-on manifest for fleetq.
+# Docs: https://developers.home-assistant.io/docs/add-ons/configuration
+name: fleetq Print Server
+version: "0.1.0"
+slug: fleetq
+description: >-
+  Local print queue + multi-printer fleet manager for Prusa printers, and a
+  self-hosted PrusaConnect ("phone-home") server. Runs entirely on your LAN.
+url: https://github.com/opensensor/fleetq
+# Build for the common HA architectures. Extend as needed.
+arch:
+  - aarch64
+  - amd64
+  - armv7
+init: false
+startup: services
+boot: auto
+
+# Embed the fleetq dashboard in the HA sidebar via ingress...
+ingress: true
+ingress_port: 8000
+panel_icon: mdi:printer-3d
+panel_title: fleetq
+
+# ...and ALSO expose the raw port on the LAN. Printers "phone home" to the
+# /p/* endpoints and download g-code from /connect/files/*, and they cannot go
+# through Home Assistant's authenticated ingress — they need this direct port.
+ports:
+  "8000/tcp": 8000
+ports_description:
+  "8000/tcp": >-
+    fleetq API + printer phone-home endpoints (/p/*, /connect/files/*).
+    Required on the LAN so printers can reach it. Point a printer's Connect
+    hostname/port here.
+
+# Persistent DB + uploaded g-code live in /data (kept across restarts/updates).
+# /share is mapped so you can also drop g-code there for the enqueue service.
+map:
+  - "share:rw"
+
+options:
+  public_url: ""
+  poll_interval: 10
+schema:
+  # Absolute URL printers use to reach this add-on, e.g. http://192.168.1.10:8000
+  # Must be a LAN address the printer can resolve (not localhost). Required for
+  # push-mode ("phone-home") printers so their g-code download URLs work.
+  public_url: "str?"
+  # Seconds between polling each pull-mode PrusaLink printer + dispatch passes.
+  poll_interval: "int(1,3600)"

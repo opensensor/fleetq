@@ -1,0 +1,90 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to fleetq",
+        "description": "Enter the URL of your fleetq print server.",
+        "data": {
+          "url": "URL"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This fleetq server is already configured"
+    }
+  },
+  "services": {
+    "enqueue": {
+      "name": "Enqueue g-code",
+      "description": "Upload a g-code file to the fleetq print queue.",
+      "fields": {
+        "path": {
+          "name": "File path",
+          "description": "Path to a g-code file readable by Home Assistant."
+        },
+        "target_printer_id": {
+          "name": "Target printer ID",
+          "description": "Optional pull-mode printer to target for this job."
+        },
+        "required_nozzle": {
+          "name": "Required nozzle diameter",
+          "description": "Optional nozzle diameter (mm) required to print this job."
+        },
+        "required_material": {
+          "name": "Required material",
+          "description": "Optional material required to print this job."
+        }
+      }
+    },
+    "job_action": {
+      "name": "Job action",
+      "description": "Pause, resume or stop the active print of a job.",
+      "fields": {
+        "job_id": {
+          "name": "Job ID",
+          "description": "ID of the job to control."
+        },
+        "action": {
+          "name": "Action",
+          "description": "The control action to perform."
+        }
+      }
+    },
+    "cancel_job": {
+      "name": "Cancel job",
+      "description": "Cancel (delete) a pending job.",
+      "fields": {
+        "job_id": {
+          "name": "Job ID",
+          "description": "ID of the pending job to cancel."
+        }
+      }
+    },
+    "approve_connect_printer": {
+      "name": "Approve connect printer",
+      "description": "Approve a pending push-mode (connect) printer.",
+      "fields": {
+        "printer_id": {
+          "name": "Printer ID",
+          "description": "ID of the connect printer to approve."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Friendly name to assign to the printer."
+        },
+        "nozzle_diameter": {
+          "name": "Nozzle diameter",
+          "description": "Nozzle diameter (mm) of the printer."
+        },
+        "material": {
+          "name": "Material",
+          "description": "Loaded material."
+        }
+      }
+    }
+  }
+}

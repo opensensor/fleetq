@@ -1,0 +1,115 @@
+enqueue:
+  name: Enqueue g-code
+  description: Upload a g-code file to the fleetq print queue.
+  fields:
+    path:
+      name: File path
+      description: Path to a g-code file readable by Home Assistant.
+      required: true
+      example: /config/gcodes/benchy.gcode
+      selector:
+        text:
+    target_printer_id:
+      name: Target printer ID
+      description: Optional pull-mode printer to target for this job.
+      required: false
+      example: 1
+      selector:
+        number:
+          mode: box
+          min: 0
+    required_nozzle:
+      name: Required nozzle diameter
+      description: Optional nozzle diameter (mm) required to print this job.
+      required: false
+      example: 0.4
+      selector:
+        number:
+          mode: box
+          min: 0
+          step: 0.05
+    required_material:
+      name: Required material
+      description: Optional material required to print this job.
+      required: false
+      example: PLA
+      selector:
+        text:
+
+job_action:
+  name: Job action
+  description: Pause, resume or stop the active print of a job.
+  fields:
+    job_id:
+      name: Job ID
+      description: ID of the job to control.
+      required: true
+      example: 5
+      selector:
+        number:
+          mode: box
+          min: 0
+    action:
+      name: Action
+      description: The control action to perform.
+      required: true
+      selector:
+        select:
+          options:
+            - pause
+            - resume
+            - stop
+
+cancel_job:
+  name: Cancel job
+  description: Cancel (delete) a pending job.
+  fields:
+    job_id:
+      name: Job ID
+      description: ID of the pending job to cancel.
+      required: true
+      example: 5
+      selector:
+        number:
+          mode: box
+          min: 0
+
+approve_connect_printer:
+  name: Approve connect printer
+  description: Approve a pending push-mode (connect) printer.
+  fields:
+    printer_id:
+      name: Printer ID
+      description: ID of the connect printer to approve.
+      required: true
+      example: 2
+      selector:
+        number:
+          mode: box
+          min: 0
+    name:
+      name: Name
+      description: Friendly name to assign to the printer.
+      required: true
+      example: Prusa MK4 Office
+      selector:
+        text:
+    nozzle_diameter:
+      name: Nozzle diameter
+      description: Nozzle diameter (mm) of the printer.
+      required: false
+      default: 0.4
+      example: 0.4
+      selector:
+        number:
+          mode: box
+          min: 0
+          step: 0.05
+    material:
+      name: Material
+      description: Loaded material.
+      required: false
+      default: PLA
+      example: PLA
+      selector:
+        text:

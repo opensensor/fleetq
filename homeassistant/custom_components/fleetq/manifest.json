@@ -1,0 +1,12 @@
+{
+  "domain": "fleetq",
+  "name": "fleetq Print Server",
+  "version": "0.1.0",
+  "config_flow": true,
+  "iot_class": "local_polling",
+  "integration_type": "hub",
+  "requirements": [],
+  "codeowners": ["@matteius"],
+  "documentation": "https://github.com/opensensor/fleetq",
+  "issue_tracker": "https://github.com/opensensor/fleetq/issues"
+}
